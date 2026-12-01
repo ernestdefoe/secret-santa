@@ -22,7 +22,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 /**
  * POST   /api/secret-santa/{id}/entry   join: {wishlist, shippingNote, exclusions: [userId]}
  * PATCH  /api/secret-santa/{id}/entry   edit your wishlist and note (until the exchange ends) and, while sign-ups are open, your exclusions
- * DELETE /api/secret-santa/{id}/entry   leave, while sign-ups are open (after that, an organizer handles it as a dropout)
+ * DELETE /api/secret-santa/{id}/entry   leave, while sign-ups are open (after that, an organizer handles it as a dropout).
  *
  * Exclusions a member sets are theirs to change; ones an organizer set stay.
  */

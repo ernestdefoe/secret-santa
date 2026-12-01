@@ -3,8 +3,8 @@
 namespace ErnestDefoe\SecretSanta;
 
 use Carbon\Carbon;
-use ErnestDefoe\SecretSanta\Notification\NewsBlueprint;
 use ErnestDefoe\SecretSanta\Job\SendNews;
+use ErnestDefoe\SecretSanta\Notification\NewsBlueprint;
 use Flarum\Notification\NotificationSyncer;
 use Illuminate\Contracts\Queue\Queue;
 use Illuminate\Database\ConnectionInterface;

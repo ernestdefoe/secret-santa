@@ -27,6 +27,7 @@ final class Input
         if (! is_string($value) || strlen($value) > 40) {
             return null;
         }
+
         try {
             return Carbon::parse($value)->utc()->startOfMinute();
         } catch (\Throwable) {

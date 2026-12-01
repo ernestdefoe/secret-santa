@@ -23,7 +23,7 @@ use Psr\Http\Server\RequestHandlerInterface;
  * POST   /api/secret-santa            start an exchange
  * GET    /api/secret-santa/{id}       one exchange, as the viewer may see it (Presenter)
  * PATCH  /api/secret-santa/{id}       the organizer edits it
- * DELETE /api/secret-santa/{id}       the organizer cancels it before matches go out; moderators any time
+ * DELETE /api/secret-santa/{id}       the organizer cancels it before matches go out; moderators any time.
  *
  * Reading the list or an exchange first draws any exchange whose sign-ups
  * have closed (Draw::due), so a forum with no cron still draws on time.
