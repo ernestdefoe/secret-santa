@@ -756,7 +756,7 @@ export class ExchangePage extends Page {
             <ul>
               {o.reveals.map((r) => (
                 <li>
-                  {t('organizer.reveal_log_line', { actor: r.actor?.name ?? '?', user: r.user?.name ?? '?', time: moment(r.at) })}
+                  {t('organizer.reveal_log_line', { actor: r.actor?.name ?? '?', name: r.user?.name ?? '?', time: moment(r.at) })}
                   {r.reason && <span className="SecretSanta-muted"> · {r.reason}</span>}
                 </li>
               ))}

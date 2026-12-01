@@ -4,6 +4,8 @@ namespace ErnestDefoe\SecretSanta\Tests\integration\api;
 
 use ErnestDefoe\SecretSanta\Tests\integration\SantaTestCase;
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\Translation\Formatter\IntlFormatter;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * 🚨 The point of the extension: each member sees only their own match, and
@@ -208,6 +210,32 @@ class PrivacyTest extends SantaTestCase
         $this->assertSame([2, 4, 'gift never arrived'], [(int) $log->actor_id, (int) $log->user_id, $log->reason]);
         [, $show] = $this->call('GET', '/api/secret-santa/1', 1);
         $this->assertSame('gift never arrived', $show['data']['organizing']['reveals'][0]['reason']);
+    }
+
+    /**
+     * The organizer page writes each logged reveal as "normal revealed
+     * member4's match, …" from the names in the payload. The line takes
+     * {name}: Flarum's JS translator treats a {user} parameter as a User
+     * model and calls displayName() on it, so the plain name the page has
+     * threw and the organizer panel vanished.
+     */
+    #[Test]
+    public function the_reveal_log_names_who_looked_and_whose_match_they_saw()
+    {
+        $this->drawn();
+        $this->call('POST', '/api/secret-santa/1/peek', 2, ['user' => 4, 'reason' => 'gift never arrived']);
+
+        [, $show] = $this->call('GET', '/api/secret-santa/1', 2);
+        $entry = $show['data']['organizing']['reveals'][0];
+        $this->assertSame(['normal', 'member4'], [$entry['actor']['name'], $entry['user']['name']]);
+
+        $message = Yaml::parseFile(__DIR__.'/../../../locale/en.yml')['ernestdefoe-secret-santa']['forum']['organizer']['reveal_log_line'];
+        $this->assertStringContainsString('{name}', $message);
+        $this->assertStringNotContainsString('{user}', $message);
+
+        // The same parameters the organizer page passes, formatted as ICU MessageFormat like the forum does.
+        $line = (new IntlFormatter())->formatIntl($message, 'en', ['actor' => $entry['actor']['name'], 'name' => $entry['user']['name'], 'time' => 'just now']);
+        $this->assertSame("normal revealed member4's match, just now", $line);
     }
 
     #[Test]
