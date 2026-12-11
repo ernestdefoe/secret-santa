@@ -23,7 +23,6 @@ use Flarum\Api\Context;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Schema;
 use Flarum\Extend;
-use Flarum\Gdpr\Extend\UserData;
 
 return [
     (new Extend\Frontend('forum'))
@@ -82,6 +81,6 @@ return [
 
     (new Extend\Conditional())
         ->whenExtensionEnabled('flarum-gdpr', fn () => [
-            (new UserData())->addType(SecretSantaData::class),
+            (new \Flarum\Gdpr\Extend\UserData())->addType(SecretSantaData::class),
         ]),
 ];

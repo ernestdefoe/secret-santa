@@ -64,6 +64,10 @@
         "flarum/tags": "^2.0",
         "flarum/testing": "^2.0"
     },
+    "suggest": {
+        "flarum/gdpr": "Members' Secret Santa data in GDPR exports and erasure",
+        "flarum/tags": "Tag the show-off thread"
+    },
     "scripts": {
         "test": [
             "@test:integration"
